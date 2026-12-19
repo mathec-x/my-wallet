@@ -1,7 +1,7 @@
 import { LoggerService } from '@/server/application/services/logger/logger.service';
 import 'server-only';
 import { styleText } from 'util';
-import { PrismaClient } from './generated';
+import { PrismaClient } from '@prisma/client';
 
 const logger = new LoggerService('PrismaClient');
 const prismaClient = new PrismaClient({

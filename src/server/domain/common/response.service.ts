@@ -1,10 +1,5 @@
 import { LoggerService } from '@/server/application/services/logger/logger.service';
-import {
-  PrismaClientInitializationError,
-  PrismaClientKnownRequestError,
-  PrismaClientUnknownRequestError,
-  PrismaClientValidationError
-} from '@/server/infra/prisma/generated/runtime/library';
+import { Prisma } from '@prisma/client';
 import 'server-only';
 
 export type ResponseStatus = 200 | 201 | 400 | 401 | 403 | 404 | 409 | 412 | 500;
@@ -70,7 +65,7 @@ export class ResponseService {
   static unknow<T = never>(error?: unknown): ServiceResponse<T> {
     this.logger.error(`unknow error name: ${(error as Error)?.name}`, error);
 
-    if (error instanceof PrismaClientInitializationError) {
+    if (error instanceof Prisma.PrismaClientInitializationError) {
       return { success: false, message: 'Falha ao conectar no banco de dados', status: 500 };
     }
 
@@ -79,15 +74,15 @@ export class ResponseService {
     }
 
 
-    if (error instanceof PrismaClientUnknownRequestError) {
+    if (error instanceof Prisma.PrismaClientUnknownRequestError) {
       return { success: false, message: 'PrismaClientUnknownRequestError', status: 400, error };
     }
 
-    if (error instanceof PrismaClientKnownRequestError) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError) {
       return { success: false, message: 'PrismaClientKnownRequestError', status: 400, error };
     }
 
-    if (error instanceof PrismaClientValidationError) {
+    if (error instanceof Prisma.PrismaClientValidationError) {
       return { success: false, message: 'PrismaClientValidationError', status: 400, error };
     }
 

@@ -1,7 +1,7 @@
 import { ResponseService } from '@/server/domain/common/response.service';
 import { CookieService } from '@/server/domain/services/cookie/cookie.service';
 import { prisma } from '@/server/infra/prisma/client';
-import type { Prisma } from '@/server/infra/prisma/generated';
+import type { Prisma } from '@prisma/client';
 import 'server-only';
 
 export interface EntriesCreateUseCaseParams {

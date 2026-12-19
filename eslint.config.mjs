@@ -19,7 +19,6 @@ export default defineConfig([
       'out/**',
       'build/**',
       'next-env.d.ts',
-      'src/server/infra/prisma/generated/**',
     ],
     rules: {
       'camelcase': 'off',
