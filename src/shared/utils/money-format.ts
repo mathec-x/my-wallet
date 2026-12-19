@@ -25,6 +25,8 @@ export function expectEmpty(value?: string | number | null) {
   return value;
 }
 
+const toNumeric = (value: number | NumberFormat) => (value instanceof NumberFormat ? value.toFloat() ?? 0 : value);
+
 export class NumberFormat {
   private formatter: Intl.NumberFormat;
 
@@ -44,11 +46,15 @@ export class NumberFormat {
     return this.formatter.format(value || 0);
   }
 
-  toFloat() {
+  remainder(income: number, expense: number, saving: number) {
+    return income - expense - saving;
+  }
+
+  toFloat(defaultValue?: undefined | number) {
     if (typeof this.value === 'number') return this.value;
 
     const value = this.value?.toString();
-    if (!value) return undefined;
+    if (!value) return defaultValue;
     const normalized = value.replace(/\./g, '').replace(',', '.');
     return parseFloat(normalized);
   }
@@ -61,6 +67,35 @@ export class NumberFormat {
   percentage(total: number, round = 0) {
     const value = (typeof this.value === 'string') ? Number(this.value) : this.value;
     return (total ? (value / total * 100) : 0).toFixed(round);
+  }
+
+  /** Percentual que este valor representa sobre `total`. */
+  percentOf(total: number | NumberFormat) {
+    const base = toNumeric(total);
+    return new NumberFormat(base ? ((this.toFloat() ?? 0) / base) * 100 : 0);
+  }
+
+  minus(...values: (number | NumberFormat)[]) {
+    const subtracted = values.reduce<number>((acc, value) => acc + toNumeric(value), 0);
+    return new NumberFormat((this.toFloat() ?? 0) - subtracted);
+  }
+
+  /** Variação percentual deste valor em relação a `previous`. `null` quando não há base. */
+  variationFrom(previous: NumberFormat) {
+    const base = previous.toFloat() ?? 0;
+    if (!base) return null;
+    return new NumberFormat((((this.toFloat() ?? 0) - base) / Math.abs(base)) * 100);
+  }
+
+  /** Média das variações entre cada valor da série e o anterior. `null` sem pares válidos. */
+  static averageVariation(series: NumberFormat[]) {
+    const variations = series
+      .slice(1)
+      .map((value, index) => value.variationFrom(series[index])?.toFloat())
+      .filter((variation): variation is number => variation !== undefined);
+
+    if (variations.length === 0) return null;
+    return new NumberFormat(variations.reduce((acc, variation) => acc + variation, 0) / variations.length);
   }
 
   static money(value: string | number) {
