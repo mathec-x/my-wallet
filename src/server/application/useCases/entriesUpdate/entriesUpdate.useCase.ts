@@ -2,13 +2,31 @@ import { LoggerService } from '@/server/application/services/logger/logger.servi
 import { ResponseService } from '@/server/domain/common/response.service';
 import { CookieService } from '@/server/domain/services/cookie/cookie.service';
 import { prisma } from '@/server/infra/prisma/client';
-import type { Prisma } from '@prisma/client';
 import 'server-only';
+import { z } from 'zod';
+
+const updateDataSchema = z.strictObject({
+	title: z.string().optional(),
+	description: z.string().nullable().optional(),
+	amount: z.number().optional(),
+	expected: z.number().optional(),
+	type: z.enum(['INCOME', 'EXPENSE', 'SAVING', 'TASK']).optional(),
+	order: z.number().int().nullable().optional(),
+	future: z.boolean().optional(),
+	refCreditCardId: z.number().int().nullable().optional(),
+	category: z.string().nullable().optional()
+});
+
+const paramsSchema = z.strictObject({
+	accountUuid: z.string().min(1),
+	entryUuid: z.string().min(1),
+	data: updateDataSchema
+});
 
 export interface EntriesUpdateUseCaseParams {
 	accountUuid: string;
 	entryUuid: string;
-	data: Omit<Prisma.EntryUpdateInput, 'account' | 'id' | 'uuid' | 'createdAt' | 'updatedAt' | 'deletedAt'>;
+	data: z.infer<typeof updateDataSchema>;
 }
 
 export class EntriesUpdateUseCase {
@@ -20,6 +38,9 @@ export class EntriesUpdateUseCase {
 
 	async execute(params: EntriesUpdateUseCaseParams) {
 		try {
+			const validated = paramsSchema.safeParse(params);
+			if (!validated.success) return ResponseService.BadRequest('Dados de entrada inválidos');
+			params = validated.data;
 			this.logger.debug('Atualizando Entry com os parametros', params);
 			const userUuid = await this.cookieService.getUUidFromCookie();
 			const entry = await prisma.entry.update({

@@ -14,7 +14,7 @@ interface ClientLayoutProps {
 
 export default async function MainLayout({ children, drawer, user, modal }: ClientLayoutProps) {
   return (
-    <AuthProvider user={user}>
+    <AuthProvider user={user} key={user?.uuid ?? 'anonymous'}>
       <PwaProvider>
         {user && <Header user={user} />}
         <PromptProvider>

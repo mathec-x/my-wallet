@@ -42,7 +42,7 @@ const MenuLayout: React.FC<MenuLayoutProps> = (props) => {
       ...account,
       uuid: account.uuid === param.uuid ? '' : account.uuid
     })));
-    const res = await deleteAccountAction({ accountUuid: param.uuid, userUuid: user.uuid });
+    const res = await deleteAccountAction({ accountUuid: param.uuid });
     if (res?.success) {
       setUserAccounts(user.accounts.filter(account => account.uuid !== res.data.uuid));
     } else {
@@ -54,8 +54,7 @@ const MenuLayout: React.FC<MenuLayoutProps> = (props) => {
   const handleAddAccount = async (value: string) => {
     setUserAccounts([...user.accounts, { name: value, uuid: '', balance: 0, id: 0 }]);
     const res = await registerAccountAction({
-      accountName: value,
-      userUuid: user!.uuid
+      accountName: value
     });
     if (res?.success) {
       setUserAccounts([...user.accounts, res.data!]);

@@ -62,7 +62,8 @@ export class UserCurrentUseCase {
 
       return user;
     } catch (error) {
-      this.logger.error('getCurrentUser exception', ResponseService.unknow(error));
+      const errorResponse = ResponseService.unknow(error);
+      this.logger.error('getCurrentUser exception', errorResponse);
       return null;
     }
   }

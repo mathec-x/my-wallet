@@ -1,6 +1,7 @@
 import { LoggerService } from '@/server/application/services/logger/logger.service';
 import { Prisma } from '@prisma/client';
 import 'server-only';
+import { NotAuthenticatedError } from '../services/cookie/cookie.service';
 
 export type ResponseStatus = 200 | 201 | 400 | 401 | 403 | 404 | 409 | 412 | 500;
 
@@ -67,6 +68,10 @@ export class ResponseService {
 
     if (error instanceof Prisma.PrismaClientInitializationError) {
       return { success: false, message: 'Falha ao conectar no banco de dados', status: 500 };
+    }
+
+    if (error instanceof NotAuthenticatedError) {
+      return { success: false, message: 'Not Authenticated', status: 401 };
     }
 
     if (error instanceof Error) {

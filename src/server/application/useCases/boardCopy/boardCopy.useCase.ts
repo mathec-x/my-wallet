@@ -3,6 +3,12 @@ import { ResponseService } from '@/server/domain/common/response.service';
 import { CookieService } from '@/server/domain/services/cookie/cookie.service';
 import { prisma } from '@/server/infra/prisma/client';
 import 'server-only';
+import { z } from 'zod';
+
+const paramsSchema = z.strictObject({
+  accountUuid: z.string().min(1),
+  boardId: z.number().int().positive()
+});
 
 export interface BoardCopyUseCaseParams {
   accountUuid: string,
@@ -17,12 +23,23 @@ export class BoardCopyUseCase {
 
   async execute(params: BoardCopyUseCaseParams) {
     try {
-
+      const validated = paramsSchema.safeParse(params);
+      if (!validated.success) return ResponseService.BadRequest('Dados do painel inválidos');
+      params = validated.data;
+      const userUuid = await this.cookieService.getUUidFromCookie();
 
       const currentBoardEntries = await prisma.entry.findMany({
         where: {
           boardId: params.boardId!,
-          refCreditCardId: null
+          refCreditCardId: null,
+          account: {
+            uuid: params.accountUuid,
+            user: {
+              some: {
+                uuid: userUuid
+              }
+            }
+          }
         },
         include: {
           subEntries: {

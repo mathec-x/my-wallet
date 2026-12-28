@@ -78,7 +78,12 @@ export class SubEntriesUpdateUseCase {
 								amount: subEntry.amount,
 								entry: {
 									connect: {
-										uuid: params.entryUuid
+										uuid: params.entryUuid,
+										account: {
+											user: {
+												some: { uuid: userUuid }
+											}
+										}
 									}
 								}
 							}

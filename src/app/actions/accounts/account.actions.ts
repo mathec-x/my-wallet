@@ -7,8 +7,8 @@ import { CookieService } from '@/server/domain/services/cookie/cookie.service';
 import { cache } from 'react';
 
 const cookieService = new CookieService();
-const accountRegisterUseCase = new AccountRegisterUseCase();
-const accountDeleteUseCase = new AccountDeleteUseCase();
+const accountRegisterUseCase = new AccountRegisterUseCase(cookieService);
+const accountDeleteUseCase = new AccountDeleteUseCase(cookieService);
 const accountGetUseCase = new AccountGetUseCase(cookieService);
 
 export async function registerAccountAction(params: AccountRegisterUseCaseParams) {

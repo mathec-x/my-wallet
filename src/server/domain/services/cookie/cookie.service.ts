@@ -3,6 +3,12 @@ import { cookies } from 'next/headers';
 import 'server-only';
 import { HashService } from '../hash/hash.service';
 
+export class NotAuthenticatedError extends Error {
+  constructor() {
+    super('No token found in cookies');
+  }
+}
+
 export class CookieService {
   private readonly logger = new LoggerService(CookieService.name);
   private readonly hashService = new HashService();
@@ -12,7 +18,7 @@ export class CookieService {
     const token = cookStore.get('auth')?.value;
 
     if (!token) {
-      throw new Error('No token found in cookies');
+      throw new NotAuthenticatedError();
     }
 
     const payload = this.hashService.verifyAccessToken(token);

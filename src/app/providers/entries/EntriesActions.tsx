@@ -52,7 +52,7 @@ export const useEntriesActions = () => {
       return;
     }
     loading('Deletando painel...');
-    const res = await boardDeleteAction({ uuid: boardUUid });
+    const res = await boardDeleteAction({ uuid: boardUUid, accountUuid });
     if (res.success) {
       setEntriesBoard(list.map(e => e.id));
     } else {
@@ -136,7 +136,7 @@ export const useEntriesActions = () => {
       const res = await entriesUpdateAction({
         accountUuid: accountUuid,
         entryUuid,
-        data: parsed as never
+        data: parsed
       });
       if (res?.success) {
         set((e) => e.uuid === entryUuid, res.data);

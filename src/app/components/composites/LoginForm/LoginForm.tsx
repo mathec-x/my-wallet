@@ -23,7 +23,6 @@ const LoginForm = () => {
   const { error, handleLogin, handleRegister, handleReset, loading } = useAuthHandlers({
     onLoginSuccess: () => {
       console.log('login success, redirecting to home...');
-      window.location.href = '/';
     },
     onRegisterSuccess: ({ email, password }) => {
       loginFormRef.current?.setValue('email', email);
