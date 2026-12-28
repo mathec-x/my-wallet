@@ -102,9 +102,6 @@ export default function PwaSplash() {
             <Typography variant='body2' sx={{ position: 'absolute', inset: 0, animation: 'pwaSplashLoading 1150ms both' }}>
               Carregando...
             </Typography>
-            <Typography variant='body2' sx={{ position: 'absolute', inset: 0, animation: 'pwaSplashWelcome 1150ms both' }}>
-              Boas-vindas!
-            </Typography>
           </Box>
         </Box>
       </Box>
