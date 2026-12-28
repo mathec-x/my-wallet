@@ -150,6 +150,7 @@ A aplicação possui sistema de autenticação JWT com:
 - **Navegadores compatíveis:** use a opção **Instalar app** no menu quando o navegador oferecer a instalação.
 
 A instalação requer uma conexão segura (HTTPS). A aplicação precisa de internet para acessar os dados financeiros.
+Ao abrir o aplicativo instalado, uma animação de abertura é exibida após a tela nativa; ela é desativada quando o dispositivo prefere movimento reduzido.
 
 ## 📝 Scripts Disponíveis
 

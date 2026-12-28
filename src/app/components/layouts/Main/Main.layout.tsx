@@ -1,5 +1,6 @@
 import { type getCurrentUser } from '@/app/actions/user/user.actions';
 import LoginSuccessFeedback from '@/app/components/composites/LoginForm/LoginSuccessFeedback';
+import PwaSplash from '@/app/components/composites/PwaSplash/PwaSplash';
 import Header from '@/app/components/layouts/Header/Header.layout';
 import { AuthProvider } from '@/app/providers/auth/AuthProvider';
 import { PromptProvider } from '@/app/providers/prompt/PromptProvider';
@@ -16,25 +17,28 @@ interface ClientLayoutProps {
 
 export default async function MainLayout({ children, drawer, user, modal }: ClientLayoutProps) {
   return (
-    <AuthProvider user={user} key={user?.uuid ?? 'anonymous'}>
-      <Suspense fallback={null}>
-        <LoginSuccessFeedback />
-      </Suspense>
-      <PwaProvider>
-        {user && <Header user={user} />}
-        <PromptProvider>
-          <Container
-            maxWidth="xl"
-            sx={{
-              p: 1,
-              minHeight: 'calc(100vh - 64px)',
-            }}>
-            {children}
-          </Container>
-        </PromptProvider>
-        {drawer}
-        {modal}
-      </PwaProvider>
-    </AuthProvider>
+    <>
+      <PwaSplash />
+      <AuthProvider user={user} key={user?.uuid ?? 'anonymous'}>
+        <Suspense fallback={null}>
+          <LoginSuccessFeedback />
+        </Suspense>
+        <PwaProvider>
+          {user && <Header user={user} />}
+          <PromptProvider>
+            <Container
+              maxWidth="xl"
+              sx={{
+                p: 1,
+                minHeight: 'calc(100vh - 64px)',
+              }}>
+              {children}
+            </Container>
+          </PromptProvider>
+          {drawer}
+          {modal}
+        </PwaProvider>
+      </AuthProvider>
+    </>
   );
 }
