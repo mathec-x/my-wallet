@@ -1,7 +1,6 @@
 'use client';
 
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -96,14 +95,6 @@ export default function PwaSplash() {
           priority
           style={{ display: 'block', width: '100%', height: 'auto' }}
         />
-        <Box sx={{ position: 'absolute', top: '84%', left: 0, right: 0, textAlign: 'center', color: '#333' }}>
-          <Typography variant='h6' fontWeight={600}>My Wallet</Typography>
-          <Box sx={{ position: 'relative', height: 24 }}>
-            <Typography variant='body2' sx={{ position: 'absolute', inset: 0, animation: 'pwaSplashLoading 1150ms both' }}>
-              Carregando...
-            </Typography>
-          </Box>
-        </Box>
       </Box>
     </Box>
   );
