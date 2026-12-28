@@ -50,7 +50,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: '2480x1200'
       },
       {
-        src: '/pwa/android/android-launchericon-192-192.png',
+        src: '/pwa/android/icon-white-192.png',
         sizes: '192x192',
       },
       {
@@ -158,22 +158,13 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: '180x180'
       },
       {
-        src: '/pwa/ios/192.png',
-        sizes: '192x192'
-      },
-      {
-        src: '/pwa/ios/256.png',
-        sizes: '256x256',
-        purpose: 'maskable'
-      },
-      {
-        src: '/pwa/ios/512.png',
+        src: '/pwa/android/icon-white-512.png',
         sizes: '512x512',
         purpose: 'any'
       },
       {
-        src: '/pwa/ios/1024.png',
-        sizes: '1024x1024',
+        src: '/pwa/android/icon-white-512.png',
+        sizes: '512x512',
         purpose: 'maskable'
       }
     ]

@@ -65,10 +65,10 @@ export default async function RootLayout(props: RootLayoutProps) {
       <meta name="apple-mobile-web-app-title" content="Wallet" />
 
       <link rel='apple-touch-startup-image' href='/splashscreen.png' sizes='2048x2732' />
-      <link rel="apple-touch-icon" href="/pwa/ios/180.png" />
-      <link rel="apple-touch-icon" sizes="152x152" href="/pwa/ios/152.png" />
-      <link rel="apple-touch-icon" sizes="167x167" href="/pwa/ios/167.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/pwa/ios/180.png" />
+      <link rel="apple-touch-icon" href="/pwa/ios/apple-touch-icon-white-180.png" />
+      <link rel="apple-touch-icon" sizes="152x152" href="/pwa/ios/apple-touch-icon-white-152.png" />
+      <link rel="apple-touch-icon" sizes="167x167" href="/pwa/ios/apple-touch-icon-white-167.png" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/pwa/ios/apple-touch-icon-white-180.png" />
 
 
       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
