@@ -16,7 +16,7 @@ export async function loginAction(data: LoginFormSchema) {
   const result = await userLoginUseCase.execute(data);
 
   if (result.success) {
-    redirect('/menu');
+    redirect('/menu?login=success');
   }
 
   return result;

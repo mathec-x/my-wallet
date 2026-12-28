@@ -1,9 +1,11 @@
 import { type getCurrentUser } from '@/app/actions/user/user.actions';
+import LoginSuccessFeedback from '@/app/components/composites/LoginForm/LoginSuccessFeedback';
 import Header from '@/app/components/layouts/Header/Header.layout';
 import { AuthProvider } from '@/app/providers/auth/AuthProvider';
 import { PromptProvider } from '@/app/providers/prompt/PromptProvider';
 import PwaProvider from '@/app/providers/pwa/PwaProvider';
 import Container from '@mui/material/Container';
+import { Suspense } from 'react';
 
 interface ClientLayoutProps {
   children: React.ReactNode;
@@ -15,6 +17,9 @@ interface ClientLayoutProps {
 export default async function MainLayout({ children, drawer, user, modal }: ClientLayoutProps) {
   return (
     <AuthProvider user={user} key={user?.uuid ?? 'anonymous'}>
+      <Suspense fallback={null}>
+        <LoginSuccessFeedback />
+      </Suspense>
       <PwaProvider>
         {user && <Header user={user} />}
         <PromptProvider>

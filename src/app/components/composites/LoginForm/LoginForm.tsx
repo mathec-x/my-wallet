@@ -21,9 +21,6 @@ const LoginForm = () => {
   const loginFormRef = useRef<FormControlRef<LoginFormSchema>>(null);
   const registerFormRef = useRef<FormControlRef<LoginRegisterFormSchema>>(null);
   const { error, handleLogin, handleRegister, handleReset, loading } = useAuthHandlers({
-    onLoginSuccess: () => {
-      console.log('login success, redirecting to home...');
-    },
     onRegisterSuccess: ({ email, password }) => {
       loginFormRef.current?.setValue('email', email);
       loginFormRef.current?.setValue('password', password);
@@ -39,7 +36,21 @@ const LoginForm = () => {
   });
 
   return (
-    <Box position={'relative'} sx={{ width: '100%', minHeight: 550, typography: 'body1' }}>
+    <Box
+      position='relative'
+      sx={{
+        width: '100%',
+        minHeight: 550,
+        typography: 'body1',
+        animation: 'loginFormEntrance 420ms ease-out both',
+        '@keyframes loginFormEntrance': {
+          from: { opacity: 0, transform: 'translateY(10px)' },
+          to: { opacity: 1, transform: 'translateY(0)' }
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          animation: 'none'
+        }
+      }}>
       <Tabs value={tab} onChange={(_, newValue) => setTab(newValue)} centered onError={console.log}>
         <Tab label="Logar" />
         <Tab label="Registrar" />

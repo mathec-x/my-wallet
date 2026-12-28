@@ -23,7 +23,22 @@ export default function LoginPageLayout(props: { children: React.ReactNode }) {
       width='100%'
       boxSizing='border-box'
     >
-      <Card sx={{ maxWidth: { md: 650, xs: 550 }, width: '100%', position: 'relative', border: 'none' }} variant='outlined'>
+      <Card
+        sx={{
+          maxWidth: { md: 650, xs: 550 },
+          width: '100%',
+          position: 'relative',
+          border: 'none',
+          animation: 'loginCardEntrance 480ms cubic-bezier(0.22, 1, 0.36, 1) both',
+          '@keyframes loginCardEntrance': {
+            from: { opacity: 0, transform: 'translateY(18px) scale(0.985)' },
+            to: { opacity: 1, transform: 'translateY(0) scale(1)' }
+          },
+          '@media (prefers-reduced-motion: reduce)': {
+            animation: 'none'
+          }
+        }}
+        variant='outlined'>
         <CardContent>
           <FlexBox col p={{ md: 4, xs: 2 }} overflow='hidden'>
             <Avatar sx={{ width: 56, height: 56, bgcolor: 'aliceblue' }} variant='circular'>
