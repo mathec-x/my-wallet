@@ -143,6 +143,14 @@ A aplicação possui sistema de autenticação JWT com:
 - Middleware de autenticação
 - Provider de contexto de usuário
 
+## 📱 Instalar o aplicativo
+
+- **iPhone e iPad:** no navegador, toque em Compartilhar e escolha **Adicionar à Tela de Início**. Se a opção **Abrir como App** aparecer, mantenha-a ativada.
+- **Safari no macOS:** no Safari 17 ou superior, com macOS Sonoma ou superior, escolha **Arquivo → Adicionar ao Dock**.
+- **Navegadores compatíveis:** use a opção **Instalar app** no menu quando o navegador oferecer a instalação.
+
+A instalação requer uma conexão segura (HTTPS). A aplicação precisa de internet para acessar os dados financeiros.
+
 ## 📝 Scripts Disponíveis
 
 ```bash

@@ -14,11 +14,18 @@ import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import InstallMobileIcon from '@mui/icons-material/InstallMobileOutlined';
 import { CircularProgress, IconButton } from '@mui/material';
 import Avatar from '@mui/material/Avatar';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
 import ListItem from '@mui/material/ListItem';
 import ListItemAvatar from '@mui/material/ListItemAvatar';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { ListItemAction } from '../../elements';
 
 
@@ -28,7 +35,8 @@ interface MenuLayoutProps {
 
 const MenuLayout: React.FC<MenuLayoutProps> = (props) => {
   const { user, setUserAccounts } = useAuthProvider();
-  const { install, supports, isInstalled } = usePwa();
+  const { install, canInstall, installInstructions, isInstalled } = usePwa();
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
   const router = useRouter();
 
   const handleSelect = (value: string) => {
@@ -100,11 +108,17 @@ const MenuLayout: React.FC<MenuLayoutProps> = (props) => {
             secondary='Saldo Total'
           />
         </ListItem>
-        {supports && isInstalled === 'none' && install && (
+        {isInstalled === 'none' && (installInstructions || canInstall) && (
           <ListItemAction
             primary='Instalar app'
             icon={<InstallMobileIcon />}
-            onClick={() => install()}
+            onClick={() => {
+              if (installInstructions) {
+                setInstallHelpOpen(true);
+              } else {
+                install?.();
+              }
+            }}
             avatarVariant='default'
             disablePadding
           />
@@ -127,6 +141,27 @@ const MenuLayout: React.FC<MenuLayoutProps> = (props) => {
           }}
         />
       </ListContainer>
+      <Dialog
+        open={installHelpOpen}
+        onClose={() => setInstallHelpOpen(false)}
+        aria-labelledby='install-app-title'
+        aria-describedby='install-app-description'
+        maxWidth='xs'
+        fullWidth
+      >
+        <DialogTitle id='install-app-title'>Instalar My Wallet</DialogTitle>
+        <DialogContent>
+          <DialogContentText id='install-app-description'>
+            {installInstructions === 'ios'
+              ? 'Toque em Compartilhar no navegador e selecione Adicionar à Tela de Início.'
+              + 'Se aparecer a opção Abrir como App, deixe-a ativada e toque em Adicionar.'
+              : 'No Safari 17 ou superior, no macOS Sonoma ou superior, abra o menu Arquivo e selecione Adicionar ao Dock.'}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setInstallHelpOpen(false)}>Entendi</Button>
+        </DialogActions>
+      </Dialog>
     </FlexBox>
   );
 };

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { register } from './PwaServiceWorkerConfig';
-import { PromptInstallInterface, ReactPwaProps, UserChoicePrompt } from './PwaTypes';
+import { getInstallInstructions } from './pwa.utils';
+import { PromptInstallInterface, ReactPwaProps, UsePwaInterface } from './PwaTypes';
 
 export default function useRegistration(props: ReactPwaProps) {
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const [promptInstall, setPromptInstall] = useState<PromptInstallInterface>();
   const [isInstalled, setIsInstalled] = useState<'web' | 'standalone' | 'none'>();
   const [supports, setSupports] = useState<boolean>();
+  const [installInstructions, setInstallInstructions] = useState<UsePwaInterface['installInstructions']>();
   const [done, setDone] = useState(false);
 
   const debounceRef = useRef<NodeJS.Timeout>(undefined);
@@ -22,7 +24,7 @@ export default function useRegistration(props: ReactPwaProps) {
     const handler = () => {
       register(props.config)
         .then((regis) => {
-          setRegistration(regis as ServiceWorkerRegistration);
+          setRegistration(regis);
         })
         .catch((err) => {
           if (props?.config?.onError) {
@@ -41,10 +43,11 @@ export default function useRegistration(props: ReactPwaProps) {
         clearTimeout(debounceRef.current);
       }
     };
-  }, [props]);
+  }, [props.config]);
 
   useEffect(() => {
     const checkSupport = (e: PromptInstallInterface) => {
+      e?.preventDefault();
       setPromptInstall(e);
     };
 
@@ -52,16 +55,18 @@ export default function useRegistration(props: ReactPwaProps) {
       setDone(true);
       setSupports(true);
       setIsInstalled('standalone');
+      setPromptInstall(undefined);
     };
 
-    if (typeof window !== undefined) {
+    if (typeof window !== 'undefined') {
+      setIsInstalled('none');
+      setInstallInstructions(getInstallInstructions(navigator.platform, navigator.userAgent, navigator.maxTouchPoints));
       if ('serviceWorker' in navigator) {
-        setIsInstalled('none');
         setSupports(true);
-        window.addEventListener('beforeinstallprompt', checkSupport);
       }
+      window.addEventListener('beforeinstallprompt', checkSupport);
 
-      if (window.matchMedia('(display-mode: standalone)').matches) {
+      if (navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) {
         appInstalled();
       }
 
@@ -69,34 +74,38 @@ export default function useRegistration(props: ReactPwaProps) {
     }
 
     return () => {
-      if (typeof window !== undefined) {
+      if (typeof window !== 'undefined') {
         window.removeEventListener('beforeinstallprompt', checkSupport);
         window.removeEventListener('appinstalled', appInstalled);
       }
     };
-  }, [registration]);
+  }, []);
 
   const onClickInstall = useCallback((evt?: Event) => {
     if (evt && evt.preventDefault) {
       evt.preventDefault();
     }
 
-    promptInstall?.prompt()
-      .then((e) => {
-        if (props?.config?.onPrompt) {
-          return props.config.onPrompt(e as unknown as UserChoicePrompt);
-        }
+    if (!promptInstall) return;
+
+    promptInstall.prompt()
+      .then(() => promptInstall.userChoice)
+      .then((choice) => {
+        props.config.onPrompt?.(choice);
       })
-      .catch((e) => {
-        if (props?.config?.onPrompt) {
-          return props.config.onPrompt(e);
-        }
+      .catch((error: unknown) => {
+        console.error('PWA install prompt failed:', error);
+      })
+      .finally(() => {
+        setPromptInstall(undefined);
       });
 
   }, [promptInstall, props.config]);
 
   return {
     install: onClickInstall,
+    canInstall: !!promptInstall,
+    installInstructions,
     supports,
     isInstalled,
     registration,

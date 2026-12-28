@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: 'pt-BR',
     name: 'my wallet',
     short_name: 'wallet',
-    description: 'Organize suas finanças pessoais de forma simples e eficiente com o My Walle  t.',
+    description: 'Organize suas finanças pessoais de forma simples e eficiente com o My Wallet.',
     scope: '/',
     id: '/menu',
     start_url: '/menu',
@@ -169,7 +169,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         src: '/pwa/ios/512.png',
         sizes: '512x512',
-        purpose: 'maskable'
+        purpose: 'any'
       },
       {
         src: '/pwa/ios/1024.png',

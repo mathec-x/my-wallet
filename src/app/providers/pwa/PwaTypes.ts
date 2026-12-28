@@ -1,6 +1,8 @@
 export type UsePwaInterface = {
   isInstalled?: 'web' | 'standalone' | 'none';
   install?(evt?: Event): void
+  canInstall?: boolean;
+  installInstructions?: 'ios' | 'safari-macos';
   supports?: boolean;
   registration?: ServiceWorkerRegistration
 };
@@ -26,6 +28,10 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 declare global {
+  interface Navigator {
+    readonly standalone?: boolean;
+  }
+
   interface WindowEventMap {
     beforeinstallprompt: BeforeInstallPromptEvent;
   }

@@ -11,7 +11,7 @@ export const isLocalhost = () => Boolean(
 );
 
 export const register = (config: ConfigProps) =>
-  new Promise((resolve, reject) => {
+  new Promise<ServiceWorkerRegistration>((resolve, reject) => {
     if (!config.swUrl) {
       config.swUrl = '/service-worker.js';
     }
@@ -67,8 +67,8 @@ const registerValidSW = async (config: ConfigProps) => {
         }
       };
 
-      return registration;
     };
+    return registration;
   } catch (error) {
     if (config && config.onError) config.onError(error);
 
