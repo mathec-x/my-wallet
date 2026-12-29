@@ -68,12 +68,11 @@ export default function PwaSplash() {
           to: { opacity: 0, visibility: 'hidden' }
         },
         '@keyframes pwaSplashLogo': {
-          from: { transform: 'scale(1.1)' },
-          to: { transform: 'scale(1)' }
+          from: { transform: 'scale(1)' },
+          to: { transform: 'scale(0.8)' }
         },
         '@media (prefers-reduced-motion: reduce)': {
-          display: 'none',
-          '&[data-standalone="true"]': { display: 'none' }
+          display: 'none', '&[data-standalone="true"]': { display: 'none' }
         }
       }}
     >
