@@ -87,9 +87,9 @@ export default async function RootLayout(props: RootLayoutProps) {
       <meta property="og:url" content="https://ecarteira.vercel.app" />
 
       <body>
-        <InitColorSchemeScript attribute="class" defaultMode='system' colorSchemeStorageKey='theme' />
+        <InitColorSchemeScript attribute="class" />
         <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
+          <ThemeProvider theme={theme} defaultMode='system'>
             <CssBaseline />
             <MainLayout user={user} drawer={drawer} modal={modal}>
               {children}

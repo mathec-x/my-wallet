@@ -10,6 +10,9 @@ declare module '@mui/material/Avatar' {
 }
 
 const globalTheme = createTheme({
+  cssVariables: {
+    colorSchemeSelector: 'class',
+  },
   colorSchemes: {
     light: true,
     dark: true,
@@ -36,7 +39,7 @@ const globalTheme = createTheme({
       },
       styleOverrides: {
         root: ({ theme }: { theme: Theme }) => ({
-          backgroundColor: theme.palette.primary.main,
+          backgroundColor: (theme.vars || theme).palette.primary.main,
         })
       },
       variants: [
@@ -44,14 +47,14 @@ const globalTheme = createTheme({
           props: { variant: 'default' },
           style: ({ theme }: { theme: Theme }) => ({
             backgroundColor: 'transparent',
-            color: theme.palette.text.primary
+            color: (theme.vars || theme).palette.text.primary
           }),
         },
         {
           props: { variant: 'primary' },
           style: ({ theme }: { theme: Theme }) => ({
             backgroundColor: 'transparent',
-            color: theme.palette.primary.main
+            color: (theme.vars || theme).palette.primary.main
           }),
         },
       ],
@@ -61,8 +64,8 @@ const globalTheme = createTheme({
         input: ({ theme }: { theme: Theme }) => ({
           // remove yellow bg when autofill inputs
           '&:-webkit-autofill': {
-            boxShadow: `0 0 0 50px ${theme.palette.primary.contrastText} inset`,
-            WebkitTextFillColor: theme.palette.getContrastText(theme.palette.primary.contrastText)
+            boxShadow: `0 0 0 50px ${(theme.vars || theme).palette.primary.contrastText} inset`,
+            WebkitTextFillColor: (theme.vars || theme).palette.text.primary
           },
         }),
       },

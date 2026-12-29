@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 export default function PwaSplash() {
-  const [iosStandalone, setIosStandalone] = useState(false);
+  const [iosStandalone, setIosStandalone] = useState(true);
   const [exiting, setExiting] = useState(false);
   const [visible, setVisible] = useState(true);
 
@@ -29,7 +29,7 @@ export default function PwaSplash() {
     const timer = window.setTimeout(() => {
       minimumElapsed = true;
       finishWhenReady();
-    }, 1150);
+    }, 1100);
 
     window.addEventListener('load', handleLoad);
     return () => {
@@ -53,12 +53,12 @@ export default function PwaSplash() {
         inset: 0,
         zIndex: 2000,
         pointerEvents: 'none',
-        backgroundColor: '#fff',
+        // backgroundColor: '#fff',
         alignItems: 'center',
         justifyContent: 'center',
         animation: exiting
           ? 'pwaSplashExit 260ms ease-out forwards'
-          : 'pwaSplashFallback 1ms 3s forwards',
+          : 'pwaSplashFallback 1ms 2s forwards',
         '@media (display-mode: standalone)': { display: 'flex' },
         '&[data-standalone="true"]': { display: 'flex' },
         '@keyframes pwaSplashExit': {
@@ -68,17 +68,8 @@ export default function PwaSplash() {
           to: { opacity: 0, visibility: 'hidden' }
         },
         '@keyframes pwaSplashLogo': {
-          '0%': { opacity: 0, transform: 'scale(0.9)', filter: 'drop-shadow(0 0 0 transparent)' },
-          '55%': { opacity: 1, transform: 'scale(1.03)', filter: 'drop-shadow(0 0 14px rgba(156, 39, 176, 0.3))' },
-          '100%': { opacity: 1, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 transparent)' }
-        },
-        '@keyframes pwaSplashLoading': {
-          '0%, 45%': { opacity: 1 },
-          '60%, 100%': { opacity: 0 }
-        },
-        '@keyframes pwaSplashWelcome': {
-          '0%, 45%': { opacity: 0 },
-          '65%, 100%': { opacity: 1 }
+          from: { transform: 'scale(1.1)' },
+          to: { transform: 'scale(1)' }
         },
         '@media (prefers-reduced-motion: reduce)': {
           display: 'none',
@@ -86,13 +77,14 @@ export default function PwaSplash() {
         }
       }}
     >
-      <Box sx={{ position: 'relative', width: 'min(52vw, 250px)', animation: 'pwaSplashLogo 700ms ease-out both' }}>
+      <Box sx={{ position: 'relative', width: 'min(62vw, 310px)', animation: 'pwaSplashLogo 500ms ease-out both' }}>
         <Image
-          src='/pwa/ios/512.png'
+          src='/pwa/splash-logo.svg'
           alt=''
-          width={512}
-          height={512}
+          width={500}
+          height={500}
           priority
+          unoptimized
           style={{ display: 'block', width: '100%', height: 'auto' }}
         />
       </Box>

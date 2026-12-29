@@ -14,7 +14,7 @@ const FlexBox: React.FC<FlexBoxProps> = ({ col, ...boxProps }) => {
       display='flex'
       alignItems='center'
       justifyContent='center'
-      bgcolor={(theme) => theme.palette.background.paper}
+      bgcolor='background.paper'
       height='100%'
       width='100%'
       boxSizing='border-box'
