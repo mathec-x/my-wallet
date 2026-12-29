@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 export default function PwaSplash() {
-  const [iosStandalone, setIosStandalone] = useState(true);
+  const [iosStandalone, setIosStandalone] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [visible, setVisible] = useState(true);
 
