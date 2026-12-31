@@ -29,6 +29,7 @@ export default function ModalLayout(props: PropsWithChildren) {
       anchor='bottom'
       sx={{
         minHeight: '30dvh',
+        maxHeight: '99dvh',
         borderRadius: 2
       }}
       onClose={() => {
@@ -44,13 +45,13 @@ export default function ModalLayout(props: PropsWithChildren) {
           setOpen(true);
           router.push(parseSegment(segment));
         }
-      }}
-    >
+      }}>
       <Box pb={3}>
         <Puller sx={{ visibility: { md: 'hidden' } }} />
       </Box>
-
-      {props.children}
+      <Box sx={{ overflow: 'auto' }}>
+        {props.children}
+      </Box>
     </Drawer >
   );
 };
