@@ -19,12 +19,12 @@ const CARDS: {
   color: string;
   icon: SvgIconComponent;
   /** Para gastos, aumento é ruim; para as demais métricas, aumento é bom. */
-  increaseIsGood: boolean;
+  increaseIsGood?: boolean;
 }[] = [
     { key: 'income', label: 'Entradas', color: FINANCE_COLORS.income, icon: TrendingUp, increaseIsGood: true },
     { key: 'expense', label: 'Gastos', color: FINANCE_COLORS.expense, icon: TrendingDown, increaseIsGood: false },
     { key: 'saving', label: 'Poupança', color: FINANCE_COLORS.saving, icon: Savings, increaseIsGood: true },
-    { key: 'remainder', label: 'Saldo restante', color: FINANCE_COLORS.remainder, icon: AccountBalanceWallet, increaseIsGood: true },
+    { key: 'remainder', label: 'Saldo restante', color: FINANCE_COLORS.remainder, icon: AccountBalanceWallet },
   ];
 
 function VariationChip({ metric, increaseIsGood }: { metric: SummaryMetric; increaseIsGood: boolean }) {
@@ -72,9 +72,11 @@ export default function FinancialSummary() {
                     Total R${formatMoney(metric.total)}
                   </Typography>
                 </Box>
-                <Box sx={{ position: { sx: 'inherit', sm: 'absolute' }, top: 8, right: 8 }}>
-                  <VariationChip metric={metric} increaseIsGood={increaseIsGood} />
-                </Box>
+                {increaseIsGood !== undefined &&
+                  <Box sx={{ position: { sx: 'inherit', sm: 'absolute' }, top: 8, right: 8 }}>
+                    <VariationChip metric={metric} increaseIsGood={increaseIsGood} />
+                  </Box>
+                }
               </CardContent>
             </Card>
           </Grid>

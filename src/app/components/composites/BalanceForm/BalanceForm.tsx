@@ -3,6 +3,7 @@
 import { Box, Card, CardContent, Grid, Typography } from '@mui/material';
 import CategoryTotals from './components/CategoryTotals/CategoryTotals';
 import ExpensesCategoryChart from './components/ExpensesCategoryChart/ExpensesCategoryChart';
+import ExpensesDistributionByTitle from './components/ExpensesDistributionByTitle/ExpensesDistributionByTitle';
 import FinancialDistribution from './components/FinancialDistribution/FinancialDistribution';
 import FinancialHealth from './components/FinancialHealth/FinancialHealth';
 import FinancialSummary from './components/FinancialSummary/FinancialSummary';
@@ -28,6 +29,11 @@ const BalanceForm = () => {
           <Card sx={{ mt: 2 }}>
             <CardContent sx={{ p: { xs: 2, sm: 4 } }}>
               <FinancialHealth />
+            </CardContent>
+          </Card>
+          <Card sx={{ mt: 2 }}>
+            <CardContent sx={{ p: { xs: 2, sm: 4 }, height: 340, overflow: 'auto' }}>
+              <ExpensesDistributionByTitle />
             </CardContent>
           </Card>
         </Grid>

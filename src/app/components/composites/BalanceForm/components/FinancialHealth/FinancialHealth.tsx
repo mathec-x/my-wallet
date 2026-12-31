@@ -5,14 +5,14 @@ import { useDashboardData } from '../../hooks/useDashboardData/useDashboardData'
 import { formatPercent } from '../dashboard.utils';
 
 export default function FinancialHealth() {
-  const { health: indicators } = useDashboardData();
+  const { health } = useDashboardData();
 
   return (
     <>
       <Typography variant="subtitle1" fontWeight={600}>Saúde financeira</Typography>
       <Typography variant="caption" color="text.secondary">Percentual sobre a entrada média</Typography>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, my: 2 }}>
-        {indicators.map(indicator => {
+        {health.map(indicator => {
           const isOverReference = indicator.reference !== null && indicator.percentage > indicator.reference;
           const barValue = Math.min(Math.max(indicator.percentage, 0), 100);
 

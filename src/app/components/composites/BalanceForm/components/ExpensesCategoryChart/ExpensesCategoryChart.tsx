@@ -6,7 +6,7 @@ import { useDashboardData } from '../../hooks/useDashboardData/useDashboardData'
 import { CATEGORY_COLORS, formatMoney, formatPercent } from '../dashboard.utils';
 
 export default function ExpensesCategoryChart() {
-  const { categories, categoriesTotal: total } = useDashboardData();
+  const { categories, categoriesTotal } = useDashboardData();
 
   const chartData = categories.map((category, index) => ({
     ...category,
@@ -49,7 +49,7 @@ export default function ExpensesCategoryChart() {
               alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
             }}>
               <Typography variant="caption" color="text.secondary">Total</Typography>
-              <Typography variant="subtitle2" fontWeight={700}>{formatMoney(total)}</Typography>
+              <Typography variant="subtitle2" fontWeight={700}>{formatMoney(categoriesTotal)}</Typography>
             </Box>
           </Box>
 

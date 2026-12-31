@@ -1,6 +1,6 @@
 import { useBalanceFactory } from '@/app/providers/balance/BalanceProvider';
 import type { CategoryValue } from '@/shared/schemas/categoriesList';
-import { NumberFormat } from '@/shared/utils/money-format';
+import { NumberFormat, ZERO } from '@/shared/utils/money-format';
 import { useMemo } from 'react';
 
 const HEALTH_INDICATORS: { key: string; label: string; categories: CategoryValue[]; reference: number | null }[] = [
@@ -43,8 +43,6 @@ export interface DistributionPart {
 
 export type DashboardData = ReturnType<typeof useDashboardData>;
 
-const ZERO = new NumberFormat(0);
-
 const periodMap = (groups: { key: string; total: NumberFormat }[]) => new Map(groups.map(g => [g.key, g.total]));
 const valueAt = (byPeriod: Map<string, NumberFormat>, key: string) => byPeriod.get(key) ?? ZERO;
 
@@ -52,9 +50,16 @@ export function useDashboardData() {
   const balance = useBalanceFactory();
 
   return useMemo(() => {
+    const boards = balance.boards();
+
     const incomes = balance.incomes();
     const expenses = balance.expenses();
     const savings = balance.savings();
+    const expensesByMatches = expenses.matching({
+      skipCategories: ['credit_card'],
+      minMatches: Math.floor(boards.size / 2),
+      sortBy: 'amount'
+    });
 
     const incomeMean = incomes.groupAndMean('amount', 'boardId');
     const expenseMean = expenses.groupAndMean('amount', 'boardId');
@@ -128,6 +133,7 @@ export function useDashboardData() {
         value: part.value.toFloat() ?? 0,
         percentage: part.value.percentOf(incomeMean).toFloat() ?? 0,
       })),
+      expensesByMatches
     };
   }, [balance]);
 }

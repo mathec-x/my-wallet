@@ -102,3 +102,5 @@ export class NumberFormat {
     return new NumberFormat(value).toMoney();
   }
 }
+
+export const ZERO = new NumberFormat(0);

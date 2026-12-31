@@ -1,20 +1,6 @@
-import { categoriesList, type CategoryValue } from '@/shared/schemas/categoriesList';
+import { type CategoryValue } from '@/shared/schemas/categoriesList';
 import { NumberFormat } from '@/shared/utils/money-format';
-
-const NO_BOARD_KEY = 'null';
-
-/** Boards sem id ficam antes dos demais, pois não há ordem cronológica. */
-const comparePeriods = (a: string, b: string) => {
-  if (a === b) return 0;
-  if (a === NO_BOARD_KEY) return -1;
-  if (b === NO_BOARD_KEY) return 1;
-  return Number(a) - Number(b);
-};
-
-const categoryLabel = (key: string) => {
-  if (!key || key === NO_BOARD_KEY) return categoriesList.default.label;
-  return categoriesList[key as CategoryValue]?.label ?? key;
-};
+import { categoryLabel, comparePeriods, normalizeTitle } from './utils';
 
 export class BalanceService<T> {
   constructor(
@@ -25,6 +11,16 @@ export class BalanceService<T> {
 
   size() {
     return this.entries.length;
+  }
+
+  boards() {
+    const map = new Map<string, { name: string, id: number, uuid: string }>();
+    for (const entry of this.entries as { board: { name: string, id: number, uuid: string } }[]) {
+      if (!entry.board?.name || map.has(entry.board.name)) continue;
+
+      map.set(entry.board.name, entry.board);
+    }
+    return map;
   }
 
   groupAndMean(prop: keyof T, groupBy: keyof T) {
@@ -115,10 +111,44 @@ export class BalanceService<T> {
       .sort((a, b) => comparePeriods(a.key, b.key));
   }
 
-  /** Total de `prop` por categoria, do maior para o menor. */
+  /** 
+   * Total de `prop` por categoria, do maior para o menor.
+   * prop é a propriedade que identifica a categoria e será somada para cada grupo de categoria.
+   */
   categoryTotals(prop: keyof T) {
     return this.groupSum(prop, 'category' as keyof T)
       .map(group => ({ key: group.key, label: categoryLabel(group.key), total: group.total }))
       .sort((a, b) => (b.total.toFloat() ?? 0) - (a.total.toFloat() ?? 0));
+  }
+
+  matching({ skipCategories = [], minMatches = 1, sortBy = 'matches' }: {
+    skipCategories?: CategoryValue[]; minMatches?: number; sortBy?: 'amount' | 'matches'
+  } = {}) {
+    const map = new Map<string, { title: string; amount: number; key: string; matches: number }>();
+
+    for (const entry of this.entries) {
+      const { title, amount, category } = entry as {
+        title: string;
+        amount: number;
+        category: CategoryValue;
+      };
+
+      if (skipCategories.includes(category)) {
+        continue;
+      }
+
+      const key = normalizeTitle(title) + '_' + category;
+
+      const current = map.get(key);
+
+      map.set(key, {
+        title: current?.title ?? title.trim(),
+        amount: (current?.amount ?? 0) + (Number(amount) || 0),
+        key,
+        matches: (current?.matches || 0) + 1,
+      });
+    }
+
+    return [...map.values()].filter(entry => entry.matches >= minMatches).sort((a, b) => b[sortBy] - a[sortBy]);
   }
 }
