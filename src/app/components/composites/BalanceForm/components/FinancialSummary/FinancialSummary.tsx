@@ -41,7 +41,7 @@ function VariationChip({ metric, increaseIsGood }: { metric: SummaryMetric; incr
       size="small"
       variant="outlined"
       color={isGood ? 'success' : 'error'}
-      label={`${sign}${formatPercent(metric.variation)} vs anterior`}
+      label={`${sign}${formatPercent(metric.variation)}`}
     />
   );
 }
